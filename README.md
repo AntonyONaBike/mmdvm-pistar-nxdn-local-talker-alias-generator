@@ -30,4 +30,3 @@ See [INSTALL.md](INSTALL.md).
 Unofficial modification, not affiliated with Pi-Star, MMDVM, Kenwood or Icom. Use at your own risk.
 Based on [MMDVMHost](https://github.com/g4klx/MMDVMHost) by Jonathan Naylor G4KLX (GPL-2.0).
 Alias format information comes from open-source NXDN decoders such as DSD-FME.
-Feedback and frame captures from other radios are welcome.
