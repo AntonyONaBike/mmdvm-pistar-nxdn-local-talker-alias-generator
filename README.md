@@ -12,7 +12,7 @@ The patched MMDVMHost looks up the source ID in `NXDN.csv` and injects the calls
 - **Local alias generation:** sends Talker Alias even if the remote station does not transmit one
 - Alternates alias superframes with normal VCALL to keep late entry
 - Kenwood NEXEDGE alias format (`3F 68 82 04`)
-- Icom IDAS / ARIB alias format (experimental and unverified, disable with `IC_ENABLED = false`)
+- Icom IDAS / ARIB alias format (experimental, disable with `IC_ENABLED = false`)
 - One Python installer: build, backup, automatic rollback, update lock, restore
 
 Radios without alias support should keep showing the ID as before (not tested on all models).
