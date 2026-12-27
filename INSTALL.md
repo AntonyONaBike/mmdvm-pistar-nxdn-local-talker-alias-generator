@@ -1,6 +1,7 @@
-Installation (Pi-Star)
+# Installation (Pi-Star)
 
-Allow 20–30 minutes for the first build. The Pi-Star needs internet access.
+The first build takes about 20–30 minutes on a Raspberry Pi 3 and about 1 hour on a Pi Zero or Pi 1 B.
+The Pi-Star needs internet access.
 Replace `yourhost` with your hotspot name or IP address.
 
 Choose **one** way to get the installer:
@@ -8,7 +9,7 @@ Choose **one** way to get the installer:
 - **Option A – git clone:** download directly on the Pi-Star.
 - **Option B – local copy:** copy the file from your computer.
 
-Then continue with step 2.
+Each option ends with the installer running in the background. Then continue with step 2.
 
 ## 1. Get the installer
 
@@ -29,6 +30,14 @@ git clone https://github.com/AntonyONaBike/mmdvm-pistar-nxdn-local-talker-alias-
 cp ~/mmdvm-pistar-nxdn-local-talker-alias-generator/nxdn_alias_patch.py /home/pi-star/
 ```
 
+Run it in the background and watch the log:
+
+```bash
+sudo -v
+sudo nohup python3 -u /home/pi-star/nxdn_alias_patch.py > /tmp/nxdn.log 2>&1 &
+tail -f /tmp/nxdn.log
+```
+
 Already cloned earlier? Update instead of cloning again:
 
 ```bash
@@ -37,6 +46,8 @@ cd ~/mmdvm-pistar-nxdn-local-talker-alias-generator
 git pull
 cp nxdn_alias_patch.py /home/pi-star/
 ```
+
+Then run the installer as above.
 
 ### Option B – local copy
 
@@ -54,16 +65,15 @@ rpi-rw
 cp /tmp/nxdn_alias_patch.py /home/pi-star/
 ```
 
-## 2. Run the installer in the background
-
-On the Pi-Star (same for both options):
+Run it in the background and watch the log:
 
 ```bash
-rpi-rw
 sudo -v
 sudo nohup python3 -u /home/pi-star/nxdn_alias_patch.py > /tmp/nxdn.log 2>&1 &
 tail -f /tmp/nxdn.log
 ```
+
+## 2. While the installer runs
 
 `Ctrl+C` closes only the log view. The build survives an SSH disconnect.
 
@@ -123,7 +133,7 @@ Then upgrade:
 sudo pistar-upgrade
 ```
 
-After the upgrade, run the installer again (step 2).
+After the upgrade, run the installer again (commands in step 1).
 
 To lock again manually:
 
